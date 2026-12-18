@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keyword Research Tool by Nexa</title><meta name="description" content="Expand an English seed keyword into related keyword ideas grouped by search intent, with CSV export. By Nexa Creative Studio."><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3d5c"><link rel="icon" href="icons/icon-192.png"><style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f7fa;color:#14202b}header{background:#0b3d5c;color:#fff;padding:28px 20px}main{max-width:980px;margin:auto;padding:20px}.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px #0001;margin:16px 0}input,select,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #cbd6df}button{background:#0b7a55;color:#fff;border:0;cursor:pointer;font-weight:700}.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:220px}.chip{display:inline-block;background:#e8f3ee;border:1px solid #bcd8cb;padding:7px 10px;border-radius:999px;margin:4px;cursor:pointer}.chip.star{background:#fff3cd}.small{color:#5a6b78;font-size:14px}a{color:#0b7a55;font-weight:700}.lock{background:#fff8e1;border:1px solid #f0d48a}#lockScreen{position:fixed;inset:0;background:#0b3d5c;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}#lockScreen .card{max-width:460px;width:100%;text-align:center}#app{display:none}.err{color:#b00020;min-height:20px}
+</style></head><body>
+<header><h1>Keyword Research Tool by Nexa</h1><p>Professional keyword planning by Nexa Creative Studio.</p></header>
+<main>
+<div id="lockScreen"><section class="card"><h2>Invitation Code Required</h2><p>Download is available from Microsoft Store. To open and use this tool, enter the invitation code provided by Nexa Creative Studio.</p><p>To get your code, contact Nexa on WhatsApp:</p><p><a href="https://wa.me/923030058814?text=Hello%20Nexa%2C%20I%20need%20an%20invitation%20code%20for%20Keyword%20Research%20Tool%20by%20Nexa.">+92 303 0058814</a></p><div class="row"><input id="code" placeholder="Enter invitation code" autocomplete="off"><button onclick="unlock()">Unlock</button></div><p class="err" id="err"></p></section></div><div id="app"><section class="card lock"><strong>Invitation access.</strong> Access is provided with an invitation code from Nexa Creative Studio. For purchase and support, contact Nexa on WhatsApp: <a href="https://wa.me/923030058814">+92 303 0058814</a>.</section>
+<section class="card"><h2>Find keyword ideas</h2><div class="row"><input id="seed" placeholder="Enter a seed keyword, e.g. dentist" value="dentist"><select id="country"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>Pakistan</option></select><button onclick="run()">Generate</button><button onclick="csv()">Download CSV</button></div>
+<p class="small">Ideas are grouped by intent for content and SEO planning. No search-volume, CPC, difficulty, or ranking numbers are promised.</p><div id="out"></div></section>
+<section class="card"><h2>Nexa Creative Studio</h2><p>Website: <a href="https://sites.google.com/view/nexa-creative-studio">sites.google.com/view/nexa-creative-studio</a></p><p>WhatsApp: <a href="https://wa.me/923030058814">+92 303 0058814</a></p></section>
+</div></main>
+<script>
+let rows=[];
+const groups={
+Informational:s=>[`what is ${s}`,`how to choose ${s}`,`${s} guide`,`${s} tips`,`${s} checklist`],
+Questions:s=>[`how much does ${s} cost`,`when do you need ${s}`,`where to find ${s}`,`why choose ${s}`],
+Commercial:s=>[`best ${s}`,`top ${s}`,`${s} reviews`,`${s} services`,`${s} company`],
+Transactional:s=>[`buy ${s}`,`book ${s}`,`hire ${s}`,`${s} price`,`${s} near me`],
+Local:s=>[`${s} near me`,`${s} in my city`,`local ${s}`,`${s} open now`]
+};
+function run(){const s=document.getElementById('seed').value.trim().toLowerCase()||'keyword';const c=document.getElementById('country').value;rows=[];let h='';
+for(const [g,fn] of Object.entries(groups)){h+=`<h3>${g}</h3>`;fn(s).forEach(k=>{rows.push([k,g,c]);h+=`<span class="chip" onclick="this.classList.toggle('star')">${k}</span>`})}
+h+='<h3>A–Z ideas</h3>';'abcdefghijklmnopqrstuvwxyz'.split('').forEach(l=>{const k=`${s} ${l}`;rows.push([k,'A-Z',c]);h+=`<span class="chip" onclick="this.classList.toggle('star')">${k}</span>`});
+document.getElementById('out').innerHTML=h}
+function csv(){if(!rows.length)run();const data='Keyword,Intent,Country\n'+rows.map(r=>r.map(x=>`"${x.replaceAll('"','""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download='nexa-keywords.csv';a.click()}
+
+const CODE_HASHES=['a6c3712c0556991672fc9a8d294373dd765461036f716e008db018b5c03a360e', '58d66c1ddba6d837647d7f126776a66755f4d07de9783a4f352b901b6a498fd8', '807be44a022485336c143653e0b94867cb7f3296911b67d091dd41792677ea9b', 'bb2e16d8b4a7d4740477f349ba76a5f189142c2cef19eaf425295d3d517581a7', 'dc3f3e43f157d0e2c3bd4d651c041729f112dc7e3caa44086f046bcb0f986879', '293403a8ce98647f4acb1b746e203df638c3b6cd6e06145a658318a00e243443', 'b6c6fdbd98f2f0f8168a3507ccb067a11b49a13b829465bbe4707d201a6dd1eb', '2c26c2cfb75d08c8646378effadd0986c6dabc382b30b12f10f56dd4f6eded82', 'bfe7c310a935bcdec00fbf3728dd00f518203edec9d5cd0dd40cea72204e5da1', '5efc810b948fefe77324ee0b9404f00e79211e8db25048b96bb6a0287de5fa2f'];
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function showApp(){document.getElementById('lockScreen').style.display='none';document.getElementById('app').style.display='block';run()}
+async function unlock(){const v=document.getElementById('code').value.trim().toUpperCase();if(CODE_HASHES.includes(await sha(v))){sessionStorage.setItem('nexaUnlocked','1');showApp()}else{document.getElementById('err').textContent='Invalid invitation code. Please contact Nexa on WhatsApp.'}}
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+if(sessionStorage.getItem('nexaUnlocked')==='1')showApp();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js')}
+</script></body></html>
